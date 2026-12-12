@@ -31,6 +31,7 @@
     function refresh() {
       const r = canvas.getBoundingClientRect(), s = stage.getBoundingClientRect();
       Object.assign(overlay.style, { left: (r.left - s.left) + 'px', top: (r.top - s.top) + 'px', width: r.width + 'px', height: r.height + 'px' });
+      play.textContent = translate('Game', 'Chơi game');
       edit.textContent = translate('Keymap', 'Gán phím');
       play.title = translate('Game keys (F8); hide/show labels (F10)', 'Bật/tắt phím chơi game (F8); ẩn/hiện nhãn (F10)');
       edit.title = translate('Edit key mapping (F9)', 'Sửa ánh xạ phím (F9)');

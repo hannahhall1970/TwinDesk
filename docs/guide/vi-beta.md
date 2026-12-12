@@ -1,6 +1,6 @@
 # TwinDesk tiếng Việt (beta) — macOS + Android
 
-Bản phát triển dựa trên TwinDesk 3.3.4, giữ GPL-3.0 và upstream. Ngôn ngữ Tiếng Việt (beta) được chọn trong General / Chung › Language / Ngôn ngữ hoặc theo hệ điều hành vi. Phạm vi hiện tại: 699/2823 chuỗi desktop và 383/1457 chuỗi Android, cùng mô tả quyền macOS và nhãn hệ thống Android. Các chuỗi còn lại giữ tiếng Anh; chưa phải Việt hóa hoàn chỉnh. iOS và TwinDesk Web chưa Việt hóa.
+Bản phát triển dựa trên TwinDesk 3.3.4, giữ GPL-3.0 và upstream. Ngôn ngữ Tiếng Việt (beta) được chọn trong General / Chung › Language / Ngôn ngữ hoặc theo hệ điều hành vi. Phạm vi tại checkpoint này: desktop 1.187 bản dịch + 19 tên kỹ thuật giữ nguyên / 2.823; Android 735 + 12 / 1.457; TwinDesk Web 175 + 5 / 622. Các chuỗi còn lại giữ tiếng Anh; chưa phải Việt hóa hoàn chỉnh. iOS chưa Việt hóa.
 
 ## Gán phím chơi game Android trên Mac
 
@@ -11,10 +11,25 @@ Bản phát triển dựa trên TwinDesk 3.3.4, giữ GPL-3.0 và upstream. Ngô
 
 Phạm vi MVP: cửa sổ ứng dụng Android trên macOS, chưa áp dụng cho cửa sổ phản chiếu toàn bộ điện thoại, iOS, Windows hoặc Linux. Chế độ Game mặc định tắt khi mở cửa sổ. Nhả các điểm chạm khi mất focus, đổi kích thước hoặc thoát chế độ. Chưa nghiệm thu trên Mac mini/điện thoại thật hoặc xác nhận khả năng nhận đa điểm của từng game.
 
+## Tiêu chí Việt hóa 100% (bắt buộc trước khi phát hành)
+
+- Toàn bộ nội dung giao diện do ứng dụng quản lý trên macOS, Android và TwinDesk Web: nhãn, mô tả, lỗi, hướng dẫn, menu, popup, quyền, thông báo, tooltip, trạng thái rỗng và trợ năng.
+- Không dịch tên thiết bị/ứng dụng do người dùng đặt, đường dẫn, mã giao thức hay nội dung từ game. Các tên riêng, chuẩn kỹ thuật và phím vật lý giữ nguyên phải được liệt kê riêng trong `shared/lang/vi-preserve.json`. Không tính chuỗi tiếng Anh sao chép nguyên văn là bản dịch.
+- Chạy `node shared/tools/vi-coverage.js --missing` để thấy từng khóa còn thiếu. `node shared/tools/vi-coverage.js --strict` bắt buộc trả exit 0 trước khi gọi bản Việt hóa hoàn chỉnh. Kiểm tra dấu tiếng Việt, nghĩa, biến nội suy, ký hiệu và giao diện thật vẫn là điều kiện nghiệm thu riêng. Chưa tích hợp strict gate vào workflow build; bản hiện tại là beta.
+- Không phát triển thêm tính năng tay cầm vật lý hoặc Bluetooth gamepad; giữ nguyên tính năng upstream hiện có để không gây regression. Chỉ ưu tiên bàn phím và chuột; joystick ảo WASD là ánh xạ bàn phím sang cảm ứng, không cần tay cầm.
+
 ## Roadmap đề xuất
 
 - Việt hóa các nội dung dài, lỗi, hướng dẫn; rà chính tả và layout theo từng module.
 - Nghiệm thu Head Soccer: giữ trái/phải và nhảy/sút, gán lại, mở lại profile, chuyển cửa sổ.
-- Hỗ trợ profile xuất/nhập và nhiều layout cho cùng một app; joystick ảo, cài đặt nhãn và độ mờ.
+- Hỗ trợ profile xuất/nhập và nhiều layout cho cùng một app; joystick ảo WASD bằng bàn phím, cài đặt nhãn và độ mờ.
 - Chế độ phản chiếu toàn màn hình có keymap; kiểm tra hiệu năng USB/Wi-Fi trước khi tối ưu.
 - Cập nhật từ upstream bằng nhánh riêng, kiểm tra regression trước khi phát hành DMG/APK.
+
+
+## Nguồn tham chiếu
+
+- [QtScrcpy key mapping](https://github.com/barry-ran/QtScrcpy/blob/dev/docs/KeyMapDes.md): profile JSON, phím ánh xạ vào thao tác chạm, điều khiển di chuyển.
+- [scrcpy control](https://github.com/Genymobile/scrcpy/blob/master/doc/control.md): giao thức và thao tác nhập liệu của Android.
+- [Weblate checks](https://docs.weblate.org/en/latest/user/checks.html): kiểm tra chuỗi chưa dịch, biến nội suy, tính nhất quán, không thay thế hiệu đính.
+- [Android localization](https://developer.android.com/guide/topics/resources/localization) và [pseudolocales](https://developer.android.com/guide/topics/resources/pseudolocales): kiểm tra tài nguyên và lỗi bố cục.

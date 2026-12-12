@@ -50,6 +50,7 @@ const server = http.createServer((req,res) => {
     const events = () => page.evaluate(() => window.testMessages.filter(x=>x.t==='touch'&&(x.action===0||x.action===1)));
     await open('test.soccer');
     assert.equal(await page.locator('#b-keymap').textContent(),'Gán phím');
+    assert.equal(await page.locator('#b-gamekeys').textContent(),'Chơi game');
     assert.equal(await page.locator('#b-gamekeys').getAttribute('aria-pressed'),'false');
     await page.keyboard.press('F9');
     assert.equal(await page.locator('#b-keymap').getAttribute('aria-pressed'),'true');

@@ -9,7 +9,7 @@ assert.equal(I18n.resolveLanguage('', 'vi-VN'), 'vi');
 assert.equal(I18n.resolveLanguage('en', 'vi-VN'), 'en');
 assert.equal(I18n.create('vi').t('Settings'), 'Cài đặt');
 assert.equal(I18n.create('vi').t('Connected to {name}', { name: 'Mac {test} $&' }), 'Đã kết nối với Mac {test} $&');
-assert.equal(I18n.create('vi').t('A Windows Firewall rule blocks TwinDesk.'), en['A Windows Firewall rule blocks TwinDesk.']);
+assert.equal(I18n.create('vi').t('An unknown test-only string'), 'An unknown test-only string');
 assert.ok(Object.keys(vi).length >= 699);
 const root = path.join(__dirname, '../../android/app/src/main');
 const a = JSON.parse(fs.readFileSync(path.join(root,'assets/i18n/vi.json')));
