@@ -28,3 +28,14 @@ button.active { background: rgba(10, 132, 255, 0.4); }
 body.app #b-power, body.camera #b-power, body.camera #b-enter-send, body.camera #b-swipe { display: none; }
 body.drop #stage { outline: 3px solid #0a84ff; outline-offset: -3px; }
 body.sound #bar { display: none; }
+
+/* Key mapping markers follow the actual video rectangle, not the outer window. */
+.keymap-overlay { position: absolute; pointer-events: none; z-index: 2; }
+.keymap-overlay[hidden], .keymap-panel[hidden] { display: none; }
+.keymap-marker { position: absolute; transform: translate(-50%, -50%); min-width: 23px; height: 23px; border: 1px solid #e4e4e7; border-radius: 6px; background: #151515d9; color: #fff; font: 600 11px system-ui; padding: 0 4px; pointer-events: none; }
+.keymap-overlay.editing .keymap-marker { pointer-events: auto; cursor: pointer; border-color: #0a84ff; }
+.keymap-pending { pointer-events: none !important; background: #0a84ff; }
+.keymap-panel { position: absolute; z-index: 3; top: 8px; left: 8px; right: 8px; max-width: 680px; margin: auto; background: #1c1c1eee; border: 1px solid #59595e; border-radius: 8px; padding: 8px; display: flex; align-items: center; gap: 8px; }
+.keymap-panel span { flex: 1; line-height: 1.35; }
+.keymap-panel button { color: var(--text); background: #38383b; border: 0; padding: 5px 8px; border-radius: 5px; }
+#b-gamekeys, #b-keymap { width: auto; min-width: 36px; padding: 0 5px; color: var(--text); font: 600 11px system-ui; }

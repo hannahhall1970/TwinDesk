@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_adb_short">Gỡ lỗi không dây</string>
+    <string name="sc_adb_long">Bật gỡ lỗi không dây</string>
+    <string name="sc_screen_short">Màn hình Mac</string>
+    <string name="sc_screen_long">Hiện màn hình Mac</string>
+    <string name="input_service">TwinDesk: chuột và bàn phím máy tính</string>
+    <string name="input_service_desc">Cho phép máy tính đã ghép nối với TwinDesk chạm, cuộn và nhập trên điện thoại khi không dùng được gỡ lỗi không dây. TwinDesk chỉ thực hiện thao tác do máy tính gửi khi chia sẻ con trỏ; không đọc màn hình.</string>
+    <string name="label_screen">Màn hình Mac</string>
+    <string name="label_remote">Điều khiển từ xa</string>
+    <string name="label_deck">Deck</string>
+    <string name="label_send">Gửi đến máy tính</string>
+    <string name="label_copy">Sao chép đến máy tính</string>
+    <string name="label_open">Mở trên máy tính</string>
+    <string name="label_clip_tile">Gửi bảng nhớ tạm</string>
+</resources>

@@ -32,6 +32,7 @@
   const ACTION = { DOWN: 0, UP: 1, MOVE: 2, HOVER_MOVE: 7, HOVER_EXIT: 10 };
   const FINGER = -2; // scrcpy's generic finger
   let size = null; // video size
+  let gameKeymap = null;
   let decoder = null;
   let config = null; // SPS/PPS, sent in front of the next key frame
   let waitingKey = true;
@@ -206,6 +207,7 @@
   });
 
   api.on('size', (s) => {
+    if (gameKeymap && size && (size.width !== s.width || size.height !== s.height)) gameKeymap.release();
     size = s;
     fit();
   });
@@ -220,7 +222,7 @@
       I.translate(el);
       el.hidden = false;
     }
-    if (s.closed || s.error) { appFrame = null; releaseHeldFrame(); }
+    if (s.closed || s.error) { appFrame = null; releaseHeldFrame(); if (gameKeymap) gameKeymap.stop(); }
     if (s.closed) videoEpoch++;
     if (s.error) {
       closedStatus = null;
@@ -364,7 +366,7 @@
   const fingers = new Map(); // pointerId -> the phone's pointer id, 0..9
   const fingerDown = (e) => {
     let id = 0;
-    const used = new Set(fingers.values());
+    const used = new Set([...fingers.values(), ...(gameKeymap ? gameKeymap.pointers : [])]);
     while (used.has(id) && id < 9) id++;
     if (used.has(id)) return; // ten already
     fingers.set(e.pointerId, id);
@@ -489,6 +491,7 @@
   // arrows that swipe are worked out in phoneview.js (shared/phonechat.js).
   const onKey = (e) => {
     if (e.metaKey && (e.code === 'KeyW' || e.code === 'KeyQ') && e.type === 'keydown') return;
+    if (gameKeymap && gameKeymap.key(e)) { e.preventDefault(); return; }
     if (e.isComposing || e.keyCode === 229) return; // the IME's (Korean, Chinese, Japanese): its text comes from ime below
     e.preventDefault();
     api.send({ t: 'key', code: e.code, down: e.type === 'keydown', repeat: e.repeat, key: e.key, shift: e.shiftKey, ctrl: e.ctrlKey, meta: e.metaKey, altGr: !!(e.getModifierState && e.getModifierState('AltGraph')) }); // key: what it types here (shared/phonetype.js)
@@ -518,6 +521,7 @@
   document.addEventListener('pointerup', () => setTimeout(imeFocus, 0));
   imeFocus();
   window.addEventListener('blur', () => {
+    if (gameKeymap) gameKeymap.release();
     if (rightDown) {
       if (rightDragging) api.send({ t: 'touch', action: ACTION.UP, pointer: FINGER, x: 0, y: 0 });
       rightDown = false;
@@ -610,6 +614,12 @@
       }
     }
     rail.mount(document.querySelector('#bar .tools'));
+  }
+  const profile = q.get('keymapProfile');
+  if (kind === 'app' && profile && window.TwinDeskKeymapUI) {
+    gameKeymap = window.TwinDeskKeymapUI({ canvas, send: (m) => api.send(m), getSize: () => size, occupied: () => [...fingers.values()], profile, I });
+    window.addEventListener('pagehide', () => gameKeymap.release());
+    document.addEventListener('visibilitychange', () => { if (document.hidden) gameKeymap.release(); });
   }
   canvas.focus();
 })();

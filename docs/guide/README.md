@@ -6,6 +6,7 @@ running and keeping it running.
 
 | Page | What's in it |
 |---|---|
+| [Tiếng Việt (beta) / Game Keymap](vi-beta.md) | Vietnamese catalog coverage, Android app-window game controls on Mac |
 | [Getting started](getting-started.md) | Install, first launch on each OS, pairing, what to turn on |
 | [Troubleshooting](troubleshooting.md) | Devices that don't find each other, input, screens, files, the phone |
 | [Known limitations](known-limitations.md) | What doesn't work yet, or can't, and why |
