@@ -22,5 +22,7 @@
   "Shift": "Tên riêng, chuẩn kỹ thuật hoặc tên phím vật lý; giữ nguyên.",
   "Command": "Tên riêng, chuẩn kỹ thuật hoặc tên phím vật lý; giữ nguyên.",
   "Option": "Tên riêng, chuẩn kỹ thuật hoặc tên phím vật lý; giữ nguyên.",
-  "Camera": "Tên riêng, chuẩn kỹ thuật hoặc tên phím vật lý; giữ nguyên."
+  "Camera": "Tên riêng, chuẩn kỹ thuật hoặc tên phím vật lý; giữ nguyên.",
+  "{value} Mb/s": "Đơn vị tốc độ truyền Mb/s và giá trị động giữ nguyên.",
+  "Drop": "Tên tính năng nhắn tin Drop."
 }

@@ -35,6 +35,7 @@ for(const [name,report] of Object.entries(r)){
   assert.deepEqual(report.unchanged,[],name+' no fake translation via unchanged source');
 }
 assert.ok(r.desktop.translated.length>=1187,'desktop translation regression floor');
-assert.ok(r.android.translated.length>=735,'Android translation regression floor');
+assert.equal(summarize(r.android).complete,true,'Android must retain complete catalog coverage');
+assert.ok(r.android.translated.length>=1443,'Android translation regression floor');
 assert.ok(r.web.translated.length>=150,'Web translation regression floor');
 console.log('vi-coverage: negative/positive fixtures and catalog integrity PASS; release completeness separately enforced with --strict');

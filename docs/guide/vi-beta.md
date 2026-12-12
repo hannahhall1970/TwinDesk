@@ -1,6 +1,6 @@
 # TwinDesk tiếng Việt (beta) — macOS + Android
 
-Bản phát triển dựa trên TwinDesk 3.3.4, giữ GPL-3.0 và upstream. Ngôn ngữ Tiếng Việt (beta) được chọn trong General / Chung › Language / Ngôn ngữ hoặc theo hệ điều hành vi. Phạm vi tại checkpoint này: desktop 1.187 bản dịch + 19 tên kỹ thuật giữ nguyên / 2.823; Android 735 + 12 / 1.457; TwinDesk Web 175 + 5 / 622. Các chuỗi còn lại giữ tiếng Anh; chưa phải Việt hóa hoàn chỉnh. iOS chưa Việt hóa.
+Bản phát triển dựa trên TwinDesk 3.3.4, giữ GPL-3.0 và upstream. Ngôn ngữ Tiếng Việt (beta) được chọn trong General / Chung › Language / Ngôn ngữ hoặc theo hệ điều hành vi. Phạm vi tại checkpoint này: desktop 1.244 bản dịch + 21 tên kỹ thuật giữ nguyên / 2.823; Android 1.443 + 14 / 1.457 (đủ catalog); TwinDesk Web 214 + 6 / 622. Desktop/Web còn chuỗi tiếng Anh; Android chưa nghiệm thu ngôn ngữ và giao diện trên thiết bị thật. iOS chưa Việt hóa.
 
 ## Gán phím chơi game Android trên Mac
 
