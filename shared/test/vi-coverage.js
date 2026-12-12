@@ -67,5 +67,6 @@ function verifyMarkup(dir){
   }
 }
 for(const dir of ['mac','windows','linux','shared']) verifyMarkup(path.join(root,dir));
-assert.ok(r.desktopExtended.translated.length>=454,'extended desktop translation regression floor');
-console.log('vi-coverage: three base catalogs complete, extended catalog integrity and static HTML key parity PASS; extended completeness still required by strict gate');
+assert.equal(summarize(r.desktopExtended).complete,true,'Extended desktop must retain complete catalog coverage');
+assert.ok(r.desktopExtended.translated.length>=914,'extended desktop translation regression floor');
+console.log('vi-coverage: all four catalog groups complete, extended catalog integrity and static HTML key parity PASS');

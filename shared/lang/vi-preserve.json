@@ -46,5 +46,13 @@
   "TwinDesk": "Tên sản phẩm.",
   "Esc": "Tên phím vật lý.",
   "TwinDesk {version}": "Tên sản phẩm và số phiên bản.",
-  "AirPlay": "Tên công nghệ Apple."
+  "AirPlay": "Tên công nghệ Apple.",
+  "AirPlay · {name}": "Tên công nghệ hoặc tài khoản và biến động.",
+  "Apple ID: {account}": "Tên công nghệ hoặc tài khoản và biến động.",
+  "Touch ID": "Tên sản phẩm, công nghệ hoặc mẫu chỉ chứa biến động.",
+  "TwinDesk Portable": "Tên sản phẩm, công nghệ hoặc mẫu chỉ chứa biến động.",
+  "TwinDesk Web": "Tên sản phẩm, công nghệ hoặc mẫu chỉ chứa biến động.",
+  "TwinDesk iPhone": "Tên sản phẩm, công nghệ hoặc mẫu chỉ chứa biến động.",
+  "Windows Hello": "Tên sản phẩm, công nghệ hoặc mẫu chỉ chứa biến động.",
+  "{action} {computer}?": "Tên sản phẩm, công nghệ hoặc mẫu chỉ chứa biến động."
 }
