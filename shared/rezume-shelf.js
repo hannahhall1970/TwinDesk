@@ -17,7 +17,8 @@ const fs = require('fs');
 const path = require('path');
 
 const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const what = (o) => (o.kind === 'web' ? hostOf(o.url) : o.kind === 'doc' ? o.name : o.appName || 'App');
+const I18n = require('./i18n');
+const what = (o, t) => (o.kind === 'web' ? hostOf(o.url) : o.kind === 'doc' ? o.name : o.appName || t('App'));
 const hostOf = (u) => { try { return new URL(u).host; } catch (_) { return ''; } };
 
 // `base` with `badge` in its bottom-right corner (a third of it), as a new image. Both are
@@ -66,6 +67,7 @@ function toIco(img, file) {
 class ReZumeShelf {
   constructor(opts) {
     Object.assign(this, opts);
+    this.t = opts.t || I18n.create('en').t;
     this.note = null;
     this.win = null;
     this.shown = null; // the offer the taskbar shows
@@ -101,10 +103,10 @@ class ReZumeShelf {
   _show(o) {
     const c = this.cfg();
     const from = this.peerName();
-    const title = o.title || what(o);
+    const title = o.title || what(o, this.t);
     if (c.notify && Notification.isSupported()) {
       if (this.note) this.note.close(); // the last one only: every tab there would leave one here
-      this.note = new Notification({ title: 'Continue from ' + from, body: title + (what(o) && what(o) !== title ? '\n' + what(o) : ''), icon: this._icon(o), silent: true });
+      this.note = new Notification({ title: this.t('Continue from {name}', { name: from }), body: title + (what(o, this.t) && what(o, this.t) !== title ? '\n' + what(o, this.t) : ''), icon: this._icon(o), silent: true });
       this.note.on('click', () => this.rezume.incoming && this.rezume.incoming.id === o.id && this.rezume.take());
       this.note.show();
     }
@@ -119,7 +121,7 @@ class ReZumeShelf {
       const icon = o.icon ? this._barIcon(o) : null;
       return void this.dock.show(icon && !icon.isEmpty() ? { ...o, icon: icon.toDataURL() } : o, take, dismiss);
     }
-    const label = 'Continue ' + title + ' from ' + from;
+    const label = this.t('Continue {title} from {name}', { title, name: from });
     if (this.win && !this.win.isDestroyed()) this.win.destroy();
     const icon = this._barIcon(o);
     const win = new BrowserWindow({
@@ -133,7 +135,7 @@ class ReZumeShelf {
     win.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(`<!doctype html><meta charset="utf-8"><title>${esc(label)}</title>
 <style>body{margin:0;font:13px system-ui,sans-serif;background:#1f1f22;color:#eee;display:flex;align-items:center;gap:12px;padding:16px;height:78px;box-sizing:border-box}
 img{width:44px;height:44px;border-radius:10px}b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:270px}span{opacity:.7}</style>
-${img}<div><b>${esc(title)}</b><span>From ${esc(from)} · ${esc(what(o))}</span></div>`));
+${img}<div><b>${esc(title)}</b><span>${esc(this.t('From {name}', { name: from }))} · ${esc(what(o, this.t))}</span></div>`));
     // On the taskbar, not in front. A window that was never shown can stay off the taskbar when
     // only minimized (it did on Windows), so it's shown inactive first, see-through until minimized.
     const toBar = () => {
@@ -194,7 +196,7 @@ ${img}<div><b>${esc(title)}</b><span>From ${esc(from)} · ${esc(what(o))}</span>
       this.shown = null;
       if (this.dock) this.dock.hide();
       if (this.win && !this.win.isDestroyed()) { const w = this.win; this.win = null; w.destroy(); }
-    } else if (c.taskbar && (!this.shown || this.shown.id !== i.id)) this._bar(i, i.title || what(i), this.peerName());
+    } else if (c.taskbar && (!this.shown || this.shown.id !== i.id)) this._bar(i, i.title || what(i, this.t), this.peerName());
     if (!c.notify && this.note) { this.note.close(); this.note = null; }
   }
 

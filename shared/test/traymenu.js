@@ -3,7 +3,7 @@
 'use strict';
 
 const assert = require('assert');
-const { template } = require('../traymenu.js');
+const { template, appMenu } = require('../traymenu.js');
 
 const sw = (label) => ({ label, checked: false, set: () => {} });
 const model = (connected) => ({
@@ -22,3 +22,12 @@ assert.deepStrictEqual(labels(on.find((i) => i.label === 'Screen').submenu), ['S
 assert.strictEqual(on.find((i) => i.label === 'Connection').submenu[0].label, 'Disconnect PC');
 assert.strictEqual(on.find((i) => i.label === 'Mouse and Keyboard').submenu[0].label, 'Share Keyboard');
 console.log('traymenu: ok');
+
+const vi = appMenu({ ...model(true), language: 'vi', t: require('../i18n').create('vi').t });
+assert.equal(vi[0].submenu.find(i=>i.role==='hide').label,'Ẩn');
+assert.equal(vi[0].submenu.find(i=>i.role==='hideOthers').label,'Ẩn các ứng dụng khác');
+assert.equal(vi[0].submenu.find(i=>i.role==='unhide').label,'Hiện tất cả ứng dụng');
+assert.equal(vi.at(-1).role,'windowMenu');
+assert.equal(vi.at(-1).label,'Cửa sổ');
+assert.equal(vi[0].submenu.find(i=>i.role==='copy').visible,false);
+assert.equal(appMenu(model(true))[0].submenu.find(i=>i.role==='hide').label,undefined,'preserve OS default role label outside VI');

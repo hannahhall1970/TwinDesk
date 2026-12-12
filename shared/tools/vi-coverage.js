@@ -8,6 +8,7 @@ const vm = require('node:vm');
 const root = path.resolve(__dirname, '../..');
 const desktopSource = require('../lang/en');
 const desktopVi = require('../lang/vi');
+const desktopExtended = Object.fromEntries(require('../lang/vi-extra-source.json').map(k => [k,k]));
 const preserve = require('../lang/vi-preserve.json');
 const loadJSON = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
 const loadWeb = lang => {
@@ -39,7 +40,8 @@ function reports() {
   const androidSource=asEnglishKeys(loadJSON(androidPath+'de.json'));
   const webSource=asEnglishKeys(loadWeb('de'));
   return {
-    desktop: assess(desktopSource, desktopVi, preserve),
+    desktop: assess(desktopSource, Object.fromEntries(Object.entries(desktopVi).filter(([k])=>!own(desktopExtended,k))), preserve),
+    desktopExtended: assess(desktopExtended, Object.fromEntries(Object.entries(desktopVi).filter(([k])=>own(desktopExtended,k))), preserve),
     android: assess(androidSource,loadJSON(androidPath+'vi.json'),preserve),
     web: assess(webSource,loadWeb('vi'),preserve),
   };

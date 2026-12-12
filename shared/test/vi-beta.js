@@ -27,4 +27,4 @@ assert.ok(kt.includes('"vi" to "Tiếng Việt (beta)"'));
 assert.ok(kt.includes('system.language == "vi" -> "vi"'));
 const xml=fs.readFileSync(path.join(root,'res/values-vi/strings.xml'),'utf8');
 for(const [,k] of fs.readFileSync(path.join(root,'res/values/strings.xml'),'utf8').matchAll(/<string name="([^"]+)"/g)) assert.ok(xml.includes('<string name="'+k+'">'));
-console.log('vi-beta: desktop '+Object.keys(vi).length+'/'+Object.keys(en).length+', Android '+Object.keys(a).length+'/'+Object.keys(baseline).length+', placeholders and fallback PASS');
+console.log('vi-beta: desktop '+Object.keys(en).filter(k=>Object.hasOwn(vi,k)).length+'/'+Object.keys(en).length+', Android '+Object.keys(a).length+'/'+Object.keys(baseline).length+', placeholders and fallback PASS');

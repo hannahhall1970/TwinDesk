@@ -670,7 +670,7 @@ function updateTray() {
   tray.setToolTip(c ? `TwinDesk: ${c.name}` : 'TwinDesk');
   const model = {
     off: modulesAtStart, // General › Modules
-    t,
+    t, language: i18n.locale,
     connected: !!c,
     status: c ? t('Connected to {name}', { name: c.name }) + (c.transport === 'ble' ? ' · ' + t('Bluetooth') : '') : t('Not connected'),
     home: where === 'driving' || where === 'driven' ? () => svc.kvm.home() : null,
@@ -1249,7 +1249,7 @@ app.whenReady().then(() => {
       },
       hide() { if (stub) { stub.stop(); stub = null; } },
     };
-    svc.rzShelf = new ReZumeShelf({ rezume: svc.rz, cfg: () => settings.rezume, peerName: name, dock, badge: path.join(__dirname, 'assets', 'sidebar-icon@4x.png') });
+    svc.rzShelf = new ReZumeShelf({ t, rezume: svc.rz, cfg: () => settings.rezume, peerName: name, dock, badge: path.join(__dirname, 'assets', 'sidebar-icon@4x.png') });
     svc.rz.apply();
     return svc.rz;
   };

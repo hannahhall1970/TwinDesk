@@ -86,6 +86,7 @@ function template(m) {
 // shortcuts (copy, paste, undo, select all…) are hidden items of the app menu, which still work.
 function appMenu(m) {
   const t = m.t || ((text) => text);
+  const roleItem = (role, key) => m.language === 'vi' ? { role, label: t(key) } : { role };
   const app = {
     label: 'TwinDesk',
     submenu: [
@@ -97,7 +98,7 @@ function appMenu(m) {
       ...(m.update ? [m.update] : []),
       { label: t('Settings…'), accelerator: 'CmdOrCtrl+,', click: m.open },
       sep,
-      { role: 'hide' }, { role: 'hideOthers' }, { role: 'unhide' },
+      roleItem('hide', 'Hide'), roleItem('hideOthers', 'Hide Others'), roleItem('unhide', 'Show All'),
       sep,
       { label: t('Quit TwinDesk'), accelerator: 'CmdOrCtrl+Q', click: m.quit },
       ...['undo', 'redo', 'cut', 'copy', 'paste', 'pasteAndMatchStyle', 'delete', 'selectAll'].map((role) => ({ role, visible: false, acceleratorWorksWhenHidden: true })),
@@ -105,7 +106,7 @@ function appMenu(m) {
   };
   const menus = m.connected ? kinds(m, t, true) : [{ label: t('Connection'), submenu: [connectTo(m, t)] }];
   const rezume = m.connected && m.rezume && m.rezume.length && on(m, 'rezume') ? [{ label: 'ReZume', submenu: m.rezume }] : [];
-  return [app, ...menus, ...rezume, { role: 'windowMenu' }];
+  return [app, ...menus, ...rezume, roleItem('windowMenu', 'Window')];
 }
 
 module.exports = { template, appMenu };

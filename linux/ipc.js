@@ -167,7 +167,7 @@ function setupIpc(ctx) {
     const kind = o && o.kind;
     const r = await dialog.showOpenDialog(BrowserWindow.getFocusedWindow() || undefined, {
       properties: kind === 'folder' ? ['openDirectory'] : kind === 'any' ? ['openFile', 'openDirectory'] : ['openFile'],
-      ...(kind === 'script' ? { title: 'Choose a script', buttonLabel: 'Choose' } : {}),
+      ...(kind === 'script' ? { title: (ctx.t || (s => s))('Choose a script'), buttonLabel: (ctx.t || (s => s))('Choose') } : {}),
     });
     return r.canceled || !r.filePaths.length ? '' : r.filePaths[0];
   });

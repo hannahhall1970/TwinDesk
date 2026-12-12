@@ -493,7 +493,7 @@ function start() {
   // TwinDesk Web (web.js): an iPhone's (or any browser's) own pages here, beside the one session.
   web = require('./web').setupWeb({ deck: (bus) => (loadDeck() ? deck.web(bus) : null), settings: () => settings, save: saveSettings, pushState, t, device: () => device, helper, smb, notifs, fileClip, vdd, pcScreen,
     kvm: () => kvm, devctl: () => devctl, loadVcam });
-  const ipc = setupIpc({
+  const ipc = setupIpc({ t,
     padShare: () => padShare, // Controller sharing
     ownSound: () => ownSound, // This device's extra speakers
     showFileShelf, // File Shelf (shared/file-shelf.js)
@@ -856,7 +856,7 @@ function loadReZumeNow() {
   });
   rezume.on('change', pushState);
   rezume.on('opened', (o) => hud && hud.show('home', { key: o.how === 'sent' ? 'Sent to {name}: {title}' : 'From {name}: {title}', vars: { name: peerName(), title: o.title } }));
-  rezumeShelf = new ReZumeShelf({ rezume, cfg: () => settings.rezume, peerName, appIcon: path.join(__dirname, 'assets', 'icon.png') });
+  rezumeShelf = new ReZumeShelf({ t, rezume, cfg: () => settings.rezume, peerName, appIcon: path.join(__dirname, 'assets', 'icon.png') });
   rezume.apply();
   return rezume;
 }

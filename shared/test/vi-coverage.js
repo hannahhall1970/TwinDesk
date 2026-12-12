@@ -42,7 +42,16 @@ assert.equal(summarize(r.web).complete,true,'Web must retain complete catalog co
 assert.ok(r.web.translated.length>=616,'Web translation regression floor');
 // Static markup keys must exist in the English source catalog. This catches
 // orphaned tooltip/label keys even when every catalog has full coverage.
-const source=require('../lang/en');
+const base = require('../lang/en');
+const extended = require('../lang/vi-extra-source.json');
+assert.equal(new Set(extended).size,extended.length,'no duplicate extension keys');
+assert.ok(extended.every(k=>!Object.hasOwn(base,k)),'base and extension are disjoint');
+for(const locale of ['pt-BR','he']){
+  for(const key of Object.keys(require('../lang/'+locale))){
+    if(!Object.hasOwn(base,key)) assert.ok(extended.includes(key),'untracked upstream extension: '+key);
+  }
+}
+const source={...base,...Object.fromEntries(extended.map(k=>[k,k]))};
 function verifyMarkup(dir){
   for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
     const file=path.join(dir,entry.name);
@@ -58,4 +67,5 @@ function verifyMarkup(dir){
   }
 }
 for(const dir of ['mac','windows','linux','shared']) verifyMarkup(path.join(root,dir));
-console.log('vi-coverage: all three complete catalogs, static HTML key parity and fixtures PASS');
+assert.ok(r.desktopExtended.translated.length>=454,'extended desktop translation regression floor');
+console.log('vi-coverage: three base catalogs complete, extended catalog integrity and static HTML key parity PASS; extended completeness still required by strict gate');

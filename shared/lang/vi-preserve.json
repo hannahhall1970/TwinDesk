@@ -40,5 +40,11 @@
   "SIM": "Tên chuẩn kỹ thuật.",
   "Ethernet": "Tên chuẩn kỹ thuật.",
   "Desktop Duplication": "Tên API ghi hình của Microsoft.",
-  "Windows Graphics Capture": "Tên API ghi hình của Microsoft."
+  "Windows Graphics Capture": "Tên API ghi hình của Microsoft.",
+  "macOS": "Tên hệ điều hành.",
+  "OBS Studio": "Tên ứng dụng.",
+  "TwinDesk": "Tên sản phẩm.",
+  "Esc": "Tên phím vật lý.",
+  "TwinDesk {version}": "Tên sản phẩm và số phiên bản.",
+  "AirPlay": "Tên công nghệ Apple."
 }
