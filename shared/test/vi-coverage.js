@@ -40,4 +40,22 @@ assert.equal(summarize(r.android).complete,true,'Android must retain complete ca
 assert.ok(r.android.translated.length>=1443,'Android translation regression floor');
 assert.equal(summarize(r.web).complete,true,'Web must retain complete catalog coverage');
 assert.ok(r.web.translated.length>=616,'Web translation regression floor');
-console.log('vi-coverage: negative/positive fixtures and catalog integrity PASS; release completeness separately enforced with --strict');
+// Static markup keys must exist in the English source catalog. This catches
+// orphaned tooltip/label keys even when every catalog has full coverage.
+const source=require('../lang/en');
+function verifyMarkup(dir){
+  for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+    const file=path.join(dir,entry.name);
+    if(entry.isDirectory()){
+      if(!['node_modules','vendor','dist','build','.git'].includes(entry.name)) verifyMarkup(file);
+    }else if(entry.name.endsWith('.html')){
+      const html=fs.readFileSync(file,'utf8');
+      for(const match of html.matchAll(/data-i18n(?:-title|-label|-placeholder)?="([^"]+)"/g)){
+        const key=match[1].replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&#39;',"'");
+        assert.ok(Object.hasOwn(source,key),path.relative(root,file)+': missing static i18n key '+key);
+      }
+    }
+  }
+}
+for(const dir of ['mac','windows','linux','shared']) verifyMarkup(path.join(root,dir));
+console.log('vi-coverage: all three complete catalogs, static HTML key parity and fixtures PASS');
