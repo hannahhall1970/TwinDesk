@@ -1,6 +1,6 @@
 # TwinDesk tiếng Việt (beta) — macOS + Android
 
-Bản phát triển dựa trên TwinDesk 3.3.4, giữ GPL-3.0 và upstream. Ngôn ngữ Tiếng Việt (beta) được chọn trong General / Chung › Language / Ngôn ngữ hoặc theo hệ điều hành vi. Phạm vi tại checkpoint này: desktop 1.919 bản dịch + 21 tên kỹ thuật giữ nguyên / 2.823; Android 1.443 + 14 / 1.457 (đủ catalog); TwinDesk Web 616 + 6 / 622 (đủ catalog). Desktop còn 883 chuỗi thiếu; Android/Web chưa nghiệm thu ngôn ngữ và giao diện trên thiết bị thật. iOS chưa Việt hóa.
+Bản phát triển dựa trên TwinDesk 3.3.4, giữ GPL-3.0 và upstream. Ngôn ngữ Tiếng Việt (beta) được chọn trong General / Chung › Language / Ngôn ngữ hoặc theo hệ điều hành vi. Phạm vi tại checkpoint này: desktop 2.786 bản dịch + 37 mục kỹ thuật giữ nguyên / 2.823; Android 1.443 + 14 / 1.457; TwinDesk Web 616 + 6 / 622. Cả ba catalog đủ khóa (4.902/4.902). Chưa nghiệm thu ngôn ngữ, chuỗi ngoài catalog và giao diện trên thiết bị thật. iOS chưa Việt hóa.
 
 ## Gán phím chơi game Android trên Mac
 
@@ -15,12 +15,12 @@ Phạm vi MVP: cửa sổ ứng dụng Android trên macOS, chưa áp dụng cho
 
 - Toàn bộ nội dung giao diện do ứng dụng quản lý trên macOS, Android và TwinDesk Web: nhãn, mô tả, lỗi, hướng dẫn, menu, popup, quyền, thông báo, tooltip, trạng thái rỗng và trợ năng.
 - Không dịch tên thiết bị/ứng dụng do người dùng đặt, đường dẫn, mã giao thức hay nội dung từ game. Các tên riêng, chuẩn kỹ thuật và phím vật lý giữ nguyên phải được liệt kê riêng trong `shared/lang/vi-preserve.json`. Không tính chuỗi tiếng Anh sao chép nguyên văn là bản dịch.
-- Chạy `node shared/tools/vi-coverage.js --missing` để thấy từng khóa còn thiếu. `node shared/tools/vi-coverage.js --strict` bắt buộc trả exit 0 trước khi gọi bản Việt hóa hoàn chỉnh. Kiểm tra dấu tiếng Việt, nghĩa, biến nội suy, ký hiệu và giao diện thật vẫn là điều kiện nghiệm thu riêng. Chưa tích hợp strict gate vào workflow build; bản hiện tại là beta.
+- Chạy `node shared/tools/vi-coverage.js --missing` để thấy từng khóa còn thiếu. `node shared/tools/vi-coverage.js --strict` bắt buộc trả exit 0 trước khi gọi bản Việt hóa hoàn chỉnh. Kiểm tra dấu tiếng Việt, nghĩa, biến nội suy, ký hiệu và giao diện thật vẫn là điều kiện nghiệm thu riêng. Bộ test shared/test/vi-coverage.js trong workflow Test bắt buộc đủ cả ba catalog; chưa xác minh workflow chạy trên GitHub hoặc tích hợp riêng vào workflow build. Bản hiện tại vẫn là beta.
 - Không phát triển thêm tính năng tay cầm vật lý hoặc Bluetooth gamepad; giữ nguyên tính năng upstream hiện có để không gây regression. Chỉ ưu tiên bàn phím và chuột; joystick ảo WASD là ánh xạ bàn phím sang cảm ứng, không cần tay cầm.
 
 ## Roadmap đề xuất
 
-- Việt hóa các nội dung dài, lỗi, hướng dẫn; rà chính tả và layout theo từng module.
+- Rà soát chuỗi ngoài catalog, hiệu đính thuật ngữ và layout theo từng module; xác minh bản cài native.
 - Nghiệm thu Head Soccer: giữ trái/phải và nhảy/sút, gán lại, mở lại profile, chuyển cửa sổ.
 - Hỗ trợ profile xuất/nhập và nhiều layout cho cùng một app; joystick ảo WASD bằng bàn phím, cài đặt nhãn và độ mờ.
 - Chế độ phản chiếu toàn màn hình có keymap; kiểm tra hiệu năng USB/Wi-Fi trước khi tối ưu.

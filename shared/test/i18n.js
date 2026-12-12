@@ -63,10 +63,6 @@ for (const locale of I18n.LANGUAGES.filter((l) => l !== 'en')) {
   const extraKeys = Object.keys(catalog).filter((key) => !Object.hasOwn(en, key));
   if (!['pt-BR', 'he'].includes(locale)) assert.deepStrictEqual(extraKeys, [], `${locale} has no extra keys`);
   for (const [key, text] of Object.entries(en)) {
-    if (locale === 'vi' && !Object.hasOwn(catalog, key)) {
-      assert.strictEqual(I18n.create(locale).t(key), text, 'Vietnamese beta uses English fallback');
-      continue;
-    }
     assert.ok(typeof catalog[key] === 'string' && catalog[key].trim(), `${locale} translation for ${key}`);
     assert.deepStrictEqual(placeholders(catalog[key]), placeholders(text), `${locale} placeholders for ${key}`);
   }
