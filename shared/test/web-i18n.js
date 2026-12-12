@@ -50,7 +50,7 @@ const wanted = keys();
 assert.ok(wanted.length > 500, 'the page wraps its text in tr()');
 const placeholders = (s) => (s.match(/\{\w+\}/g) || []).sort();
 const tags = (s) => (s.match(/<\/?\w+>/g) || []).sort();
-const LANGS = ['zh-CN', 'ru', 'tr', 'pt-BR', 'de', 'es', 'he'];
+const LANGS = ['zh-CN', 'ru', 'tr', 'pt-BR', 'de', 'es', 'he', 'vi'];
 for (const lang of LANGS) {
   const m = catalog(lang);
   assert.deepStrictEqual(wanted.filter((k) => !(k in m)), [], `every text has ${lang}`);
@@ -65,11 +65,11 @@ for (const lang of LANGS) {
 
 // The picker (with flags), pick.js before the page, and the same languages in both.
 const app = fs.readFileSync(path.join(WEB, 'app.js'), 'utf8');
-for (const [code, name, flag] of [['en', 'English', '🇬🇧'], ['zh-CN', '简体中文', '🇨🇳'], ['ru', 'Русский', '🇷🇺'], ['tr', 'Türkçe', '🇹🇷'], ['pt-BR', 'Português (Brasil)', '🇧🇷'], ['de', 'Deutsch', '🇩🇪'], ['es', 'Español', '🇪🇸'], ['he', 'עברית', '🇮🇱']]) {
+for (const [code, name, flag] of [['en', 'English', '🇬🇧'], ['zh-CN', '简体中文', '🇨🇳'], ['ru', 'Русский', '🇷🇺'], ['tr', 'Türkçe', '🇹🇷'], ['pt-BR', 'Português (Brasil)', '🇧🇷'], ['de', 'Deutsch', '🇩🇪'], ['es', 'Español', '🇪🇸'], ['he', 'עברית', '🇮🇱'], ['vi', 'Tiếng Việt (beta)', '🇻🇳']]) {
   assert.ok(app.includes(`['${code}', '${name}', '${flag}']`), `General offers ${name} with its flag`);
 }
 const pick = fs.readFileSync(path.join(WEB, 'lang/pick.js'), 'utf8');
-assert.ok(pick.includes(JSON.stringify([...LANGS, 'vi']).replace(/"/g, "'").replace(/,/g, ', ')), 'pick.js knows every language');
+assert.ok(pick.includes(JSON.stringify(LANGS).replace(/"/g, "'").replace(/,/g, ', ')), 'pick.js knows every language');
 const html = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
 assert.ok(html.indexOf('/lang/pick.js') > 0 && html.indexOf('/lang/pick.js') < html.indexOf('/app.js'), 'the language comes before the page');
 assert.ok(fs.existsSync(path.join(WEB, 'lang/flags.woff2')), 'flags for Windows and Linux');

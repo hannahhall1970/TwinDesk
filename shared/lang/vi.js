@@ -1267,5 +1267,10 @@
   "Message all your devices": "Nhắn tin đến mọi thiết bị của bạn",
   "Activity is off: nothing is read or listed. Turn it on with the switch at the top.": "Hoạt động đang tắt: không đọc hoặc liệt kê nội dung nào. Bật bằng công tắc ở phía trên.",
   "New": "Mới",
-  "Idle": "Đang rảnh"
+  "Idle": "Đang rảnh",
+  "Version": "Phiên bản",
+  "Background": "Chạy nền",
+  "Microphone": "Micrô",
+  "Not connected to {name}": "Chưa kết nối với {name}",
+  "phone": "điện thoại"
 });
